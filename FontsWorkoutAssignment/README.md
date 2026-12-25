@@ -1,14 +1,20 @@
-# Fonts Workout — .NET MAUI
+# First Muai project (.NET MAUI)
 
-Open `First Muai project.slnx` in Visual Studio with the .NET MAUI workload and .NET 10 SDK. Select the Windows target and run.
+פרויקט הלימוד ב-.NET MAUI. הוא כולל את תרגילי הקורס ואת ScamCheck, אפליקציה לזיהוי הודעות הונאה.
 
-The first page is `FontsWorkout` and contains:
-- `Hello from my first APP` using Open Sans (Google Fonts).
-- A Home icon button using MaterialIcons-Regular.ttf (U+E88A).
-- Both font families registered in MauiProgram.cs.
+## פתיחה והרצה
 
-Other existing pages are preserved. The original ConsoleApp1 project remains in the repository root.
+1. לפתוח את `First Muai project.slnx` ב-Visual Studio עם .NET 10 SDK ו-.NET MAUI workload.
+2. לבחור **Windows Machine** ולהריץ. המסך הראשון הוא מסך הכניסה.
 
-Verification: Windows build succeeded on 2026-10-16 with zero errors. Existing CS8618 warnings in Models/appuser.cs remain. Android/iOS builds were not verified. The user confirmed the page is displayed.
+משתמש לדוגמה: `user1@mail.com` / `pass1`. המשתמשים שמורים בזיכרון בלבד (`Service/DBMokup.cs`), ואלה פרטי הדגמה ולא חשבונות אמיתיים.
 
-Generated build output and Visual Studio personal settings are excluded by .gitignore.
+## איפה נמצא כל תרגיל
+
+| תרגיל | קבצים |
+|---|---|
+| Fonts Workout | `Service/FontsWorkout.xaml` (בתפריט, למנהל בלבד) |
+| SignIn Workout | `Views/SignInPage.xaml`, `ViewModels/SignInViewModel.cs` |
+| SignUp Workout | `Views/SignUpPage.xaml`, `ViewModels/SignUpViewModel.cs` |
+
+תרשים המסכים של ScamCheck נמצא ב-`ScreenFlows`.

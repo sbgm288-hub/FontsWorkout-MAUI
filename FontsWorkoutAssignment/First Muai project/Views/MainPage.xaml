@@ -1,0 +1,41 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:viewmodels="clr-namespace:First_Muai_project.ViewModels"
+             x:Class="First_Muai_project.Views.MainPage"
+             x:DataType="viewmodels:MainViewModel"
+             Title="ScamCheck"
+             FlowDirection="RightToLeft">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="30" Spacing="20" VerticalOptions="Center"
+                             MaximumWidthRequest="520">
+
+            <Border Style="{StaticResource ScamBrandPanel}">
+                <HorizontalStackLayout Spacing="12">
+                    <Label Text="&#xE32A;" Style="{StaticResource ScamBrandIcon}"
+                           AutomationProperties.IsInAccessibleTree="False" />
+                    <VerticalStackLayout VerticalOptions="Center">
+                        <Label Text="ScamCheck" Style="{StaticResource ScamBrandName}" />
+                        <Label Text="Think Before You Click." Style="{StaticResource ScamBrandTagline}" />
+                    </VerticalStackLayout>
+                </HorizontalStackLayout>
+            </Border>
+
+            <Label Text="{Binding HelloText}" FontSize="16" HorizontalTextAlignment="Center" />
+
+            <Label Text="לא בטוחים לגבי הודעה?" Style="{StaticResource ScamHeading}" FontSize="26"
+                   HorizontalTextAlignment="Center" SemanticProperties.HeadingLevel="Level1" />
+
+            <Label Text="בדקו אותה לפני שאתם פועלים" FontSize="16" HorizontalTextAlignment="Center" />
+
+            <Button Text="בדיקת הודעה" Command="{Binding NewCheckCommand}"
+                    Style="{StaticResource ScamPrimaryButton}"
+                    CornerRadius="8" FontSize="18" HeightRequest="50" TextColor="White" />
+
+            <Button Text="היסטוריה" Command="{Binding HistoryCommand}"
+                    Style="{StaticResource ScamSecondaryButton}" />
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>

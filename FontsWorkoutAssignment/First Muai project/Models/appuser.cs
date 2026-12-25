@@ -6,10 +6,9 @@ namespace First_Muai_project.Models
 {
     internal class Appuser
     {
-        public class User
+        // Preserve the earlier nested type while sharing the completed model.
+        public class User : global::First_Muai_project.Models.User
         {
-            public string UserEmail { get; set; }
-            public string UserPassword { get; set; }
         }
 
      

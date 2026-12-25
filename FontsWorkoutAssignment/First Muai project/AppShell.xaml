@@ -3,19 +3,61 @@
     x:Class="First_Muai_project.AppShell"
     xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
     xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
-    xmlns:local="clr-namespace:First_Muai_project"
     xmlns:service="clr-namespace:First_Muai_project.Service"
-    Title="First_Muai_project">
+    xmlns:viewmodels="clr-namespace:First_Muai_project.ViewModels"
+    xmlns:views="clr-namespace:First_Muai_project.Views"
+    x:DataType="viewmodels:AppShellViewModel"
+    Title="ScamCheck"
+    FlyoutBackgroundColor="{AppThemeBinding Light={StaticResource White}, Dark={StaticResource ScamNavyDeep}}">
 
-    <ShellContent
-        Title="Fonts Workout"
-        ContentTemplate="{DataTemplate service:FontsWorkout}"
-        Route="FontsWorkout" />
+    <Shell.FlyoutHeader>
+        <VerticalStackLayout Padding="20,30" BackgroundColor="{StaticResource ScamNavy}">
+            <Label Text="&#xE32A;" Style="{StaticResource ScamBrandIcon}"
+                   AutomationProperties.IsInAccessibleTree="False" />
+            <Label Text="ScamCheck" Style="{StaticResource ScamBrandName}" />
+            <Label Text="Think Before You Click." Style="{StaticResource ScamBrandTagline}" />
+        </VerticalStackLayout>
+    </Shell.FlyoutHeader>
 
-    <ShellContent
-        Title="Home"
-        ContentTemplate="{DataTemplate local:MainPage}"
-        Route="MainPage" />
+    <FlyoutItem Title="מסך ראשי">
+        <FlyoutItem.Icon>
+            <FontImageSource FontFamily="MaterialIcons" Glyph="&#xE88A;"
+                             Color="{AppThemeBinding Light={StaticResource ScamNavy}, Dark={StaticResource ScamCyan}}" />
+        </FlyoutItem.Icon>
+        <ShellContent
+            Title="ScamCheck"
+            ContentTemplate="{DataTemplate views:MainPage}"
+            Route="MainPage" />
+    </FlyoutItem>
+
+    <FlyoutItem Title="היסטוריה">
+        <FlyoutItem.Icon>
+            <FontImageSource FontFamily="MaterialIcons" Glyph="&#xE889;"
+                             Color="{AppThemeBinding Light={StaticResource ScamNavy}, Dark={StaticResource ScamCyan}}" />
+        </FlyoutItem.Icon>
+        <ShellContent
+            Title="היסטוריה"
+            ContentTemplate="{DataTemplate views:HistoryPage}"
+            Route="HistoryPage" />
+    </FlyoutItem>
+
+    <!-- תרגיל הפונטים: מוצג בתפריט רק למנהל -->
+    <FlyoutItem Title="Fonts Workout" FlyoutItemIsVisible="{Binding IsAdmin}">
+        <FlyoutItem.Icon>
+            <FontImageSource FontFamily="MaterialIcons" Glyph="&#xE80C;"
+                             Color="{AppThemeBinding Light={StaticResource ScamNavy}, Dark={StaticResource ScamCyan}}" />
+        </FlyoutItem.Icon>
+        <ShellContent
+            Title="Fonts Workout"
+            ContentTemplate="{DataTemplate service:FontsWorkout}"
+            Route="FontsWorkout" />
+    </FlyoutItem>
+
+    <MenuItem Text="התנתקות" Command="{Binding LogoutCommand}">
+        <MenuItem.IconImageSource>
+            <FontImageSource FontFamily="MaterialIcons" Glyph="&#xE9BA;"
+                             Color="{AppThemeBinding Light={StaticResource ScamNavy}, Dark={StaticResource ScamCyan}}" />
+        </MenuItem.IconImageSource>
+    </MenuItem>
 
 </Shell>
-

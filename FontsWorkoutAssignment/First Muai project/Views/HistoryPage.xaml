@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:models="clr-namespace:First_Muai_project.Models"
+             xmlns:viewmodels="clr-namespace:First_Muai_project.ViewModels"
+             x:Class="First_Muai_project.Views.HistoryPage"
+             x:DataType="viewmodels:HistoryViewModel"
+             Title="היסטוריה"
+             FlowDirection="RightToLeft">
+
+    <Grid RowDefinitions="*,Auto" Padding="20" RowSpacing="12" MaximumWidthRequest="560">
+
+        <CollectionView ItemsSource="{Binding Results}"
+                        SelectionMode="Single"
+                        SelectedItem="{Binding SelectedResult, Mode=TwoWay}">
+
+            <CollectionView.ItemsLayout>
+                <LinearItemsLayout Orientation="Vertical" ItemSpacing="10" />
+            </CollectionView.ItemsLayout>
+
+            <CollectionView.ItemTemplate>
+                <DataTemplate x:DataType="models:ScanResult">
+                    <Border Style="{StaticResource ScamCard}">
+                        <Grid RowDefinitions="Auto,Auto" ColumnDefinitions="*,Auto" RowSpacing="8">
+                            <Label Grid.ColumnSpan="2" Text="{Binding ShortText}"
+                                   Style="{StaticResource ScamHeading}" FontSize="16"
+                                   LineBreakMode="TailTruncation" />
+                            <Border Grid.Row="1" BackgroundColor="{Binding RiskColor}" StrokeThickness="0"
+                                    StrokeShape="RoundRectangle 6" Padding="10,3" HorizontalOptions="Start">
+                                <Label Text="{Binding RiskText}" TextColor="White" FontSize="13"
+                                       FontAttributes="Bold" />
+                            </Border>
+                            <Label Grid.Row="1" Grid.Column="1" Text="{Binding DateText}" FontSize="13"
+                                   VerticalOptions="Center" />
+                        </Grid>
+                    </Border>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+
+            <CollectionView.EmptyView>
+                <VerticalStackLayout Spacing="8" VerticalOptions="Center">
+                    <Label Text="אין עדיין בדיקות" Style="{StaticResource ScamHeading}"
+                           HorizontalTextAlignment="Center" />
+                    <Label Text="בדיקות שתבצעו יופיעו כאן" FontSize="16" HorizontalTextAlignment="Center" />
+                </VerticalStackLayout>
+            </CollectionView.EmptyView>
+        </CollectionView>
+
+        <VerticalStackLayout Grid.Row="1" Spacing="10">
+            <Button Text="בדיקת הודעה" Command="{Binding NewCheckCommand}"
+                    Style="{StaticResource ScamPrimaryButton}"
+                    CornerRadius="8" FontSize="18" HeightRequest="50" TextColor="White" />
+            <Button Text="מחיקת ההיסטוריה" Command="{Binding ClearCommand}"
+                    IsVisible="{Binding HasResults}"
+                    Style="{StaticResource ScamSecondaryButton}" />
+        </VerticalStackLayout>
+    </Grid>
+
+</ContentPage>

@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:viewmodels="clr-namespace:First_Muai_project.ViewModels"
+             x:Class="First_Muai_project.Views.SignInPage"
+             x:DataType="viewmodels:SignInViewModel"
+             NavigationPage.HasNavigationBar="False"
+             Title="כניסה"
+             FlowDirection="RightToLeft">
+    <ContentPage.Background>
+        <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+            <GradientStop Color="LightCyan" Offset="0" />
+            <GradientStop Color="#3a7bd5" Offset="0.5" />
+            <GradientStop Color="Purple" Offset="1" />
+        </LinearGradientBrush>
+    </ContentPage.Background>
+    <ScrollView>
+        <VerticalStackLayout Padding="30" Spacing="25" VerticalOptions="Center"
+                             MaximumWidthRequest="520">
+
+            <!-- ScamCheck brand -->
+            <Border Style="{StaticResource ScamBrandPanel}">
+                <HorizontalStackLayout Spacing="12">
+                    <Label Text="&#xE32A;" Style="{StaticResource ScamBrandIcon}"
+                           AutomationProperties.IsInAccessibleTree="False" />
+                    <VerticalStackLayout VerticalOptions="Center">
+                        <Label Text="ScamCheck" Style="{StaticResource ScamBrandName}"
+                               SemanticProperties.HeadingLevel="Level1" />
+                        <Label Text="זיהוי הונאות והגנה דיגיטלית" Style="{StaticResource ScamBrandTagline}" />
+                    </VerticalStackLayout>
+                </HorizontalStackLayout>
+            </Border>
+
+            <Label Text="כניסה" FontSize="25" FontAttributes="Bold" TextColor="White"
+                   HorizontalTextAlignment="Center">
+                <Label.Shadow>
+                    <Shadow Brush="{StaticResource ScamNavyDeep}" Offset="0,1" Radius="6" Opacity="0.9" />
+                </Label.Shadow>
+            </Label>
+
+            <!-- Email -->
+            <Border Style="{StaticResource ScamField}"
+                    Padding="10" Stroke="#ccc" StrokeShape="RoundRectangle 8" StrokeThickness="1">
+                <Entry Text="{Binding UserName, Mode=TwoWay}"
+                       Placeholder="Email" Keyboard="Email" ReturnType="Go"
+                       FontSize="18" TextColor="Wheat" BackgroundColor="Transparent"
+                       PlaceholderColor="{StaticResource ScamTextMuted}"
+                       FlowDirection="LeftToRight"
+                       SemanticProperties.Description="דואר אלקטרוני" />
+            </Border>
+
+            <!-- Password -->
+            <Border Style="{StaticResource ScamField}"
+                    Padding="10" Stroke="#ccc" StrokeShape="RoundRectangle 8" StrokeThickness="1">
+                <Grid Padding="10" ColumnDefinitions="*,Auto" VerticalOptions="Center">
+                    <Entry Text="{Binding UserPassword, Mode=TwoWay}"
+                           IsPassword="{Binding EntryAsPassword, Mode=OneWay}"
+                           Placeholder="סיסמה" FontSize="18" TextColor="Wheat"
+                           PlaceholderColor="{StaticResource ScamTextMuted}"
+                           BackgroundColor="Transparent" VerticalOptions="Center"
+                           SemanticProperties.Description="סיסמה" />
+                    <Button Grid.Column="1" Text="{Binding PasswordIconCode, Mode=OneWay}"
+                            Command="{Binding ShowPasswordCommand}"
+                            FontFamily="MaterialIcons" FontSize="24"
+                            Margin="5,0,0,0" Padding="0"
+                            BackgroundColor="Transparent" TextColor="White"
+                            HorizontalOptions="End" VerticalOptions="Center"
+                            SemanticProperties.Description="הצג או הסתר סיסמה" />
+                </Grid>
+            </Border>
+
+            <!-- Sign in -->
+            <Button Style="{StaticResource ScamPrimaryButton}"
+                    Text="חיבור" Command="{Binding SignInCommand}"
+                    CornerRadius="8" FontSize="18" HeightRequest="50" TextColor="White" />
+
+            <!-- Go to sign up -->
+            <HorizontalStackLayout HorizontalOptions="Center" BackgroundColor="{StaticResource ScamNavyDeep}">
+                <Label Margin="14,0,0,0" Text="אין לך חשבון?" FontSize="16" TextColor="White"
+                       VerticalTextAlignment="Center" />
+                <Button Text="הרשמה" Command="{Binding GoToSignUpCommand}"
+                        BackgroundColor="Transparent" FontSize="16"
+                        TextColor="{StaticResource ScamCyan}" />
+            </HorizontalStackLayout>
+
+            <!-- Message: light backing keeps the bound green / red text readable -->
+            <Label Text="{Binding LoginMessage, Mode=OneWay}"
+                   IsVisible="{Binding SignInMessageVisible, Mode=OneWay}"
+                   TextColor="{Binding SignInMessageColor, Mode=OneWay}"
+                   FontSize="45" HorizontalTextAlignment="Center"
+                   BackgroundColor="{StaticResource ScamSurface}" Padding="12,8" />
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:viewmodels="clr-namespace:First_Muai_project.ViewModels"
+             x:Class="First_Muai_project.Views.ResultPage"
+             x:DataType="viewmodels:ResultViewModel"
+             Title="תוצאה"
+             FlowDirection="RightToLeft">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="24" Spacing="14" MaximumWidthRequest="560">
+
+            <Border BackgroundColor="{Binding Result.RiskColor}" StrokeThickness="0"
+                    StrokeShape="RoundRectangle 8" Padding="16">
+                <Label Text="{Binding RiskTitle}" TextColor="White" FontSize="24" FontAttributes="Bold"
+                       HorizontalTextAlignment="Center" SemanticProperties.HeadingLevel="Level1" />
+            </Border>
+
+            <Label Text="ההודעה שנבדקה" Style="{StaticResource ScamHeading}" />
+            <Border Style="{StaticResource ScamCard}">
+                <Label Text="{Binding Result.MessageText}" FontSize="15" />
+            </Border>
+
+            <Label Text="סימני אזהרה" Style="{StaticResource ScamHeading}" />
+            <Label Text="לא נמצאו סימני אזהרה" FontSize="16" IsVisible="{Binding HasNoWarnings}" />
+            <VerticalStackLayout Spacing="6" BindableLayout.ItemsSource="{Binding Result.Warnings}">
+                <BindableLayout.ItemTemplate>
+                    <DataTemplate x:DataType="x:String">
+                        <Label Text="{Binding ., StringFormat='• {0}'}" FontSize="16" />
+                    </DataTemplate>
+                </BindableLayout.ItemTemplate>
+            </VerticalStackLayout>
+
+            <Label Text="הסבר" Style="{StaticResource ScamHeading}" />
+            <Label Text="{Binding Result.Explanation}" FontSize="16" />
+
+            <Label Text="מה לעשות?" Style="{StaticResource ScamHeading}" />
+            <VerticalStackLayout Spacing="6" BindableLayout.ItemsSource="{Binding Result.Recommendations}">
+                <BindableLayout.ItemTemplate>
+                    <DataTemplate x:DataType="x:String">
+                        <Label Text="{Binding ., StringFormat='• {0}'}" FontSize="16" />
+                    </DataTemplate>
+                </BindableLayout.ItemTemplate>
+            </VerticalStackLayout>
+
+            <Label Text="התוצאה היא הערכה בלבד ולא הוכחה שההודעה בטוחה או מסוכנת."
+                   FontSize="13" />
+
+            <Button Text="בדיקה נוספת" Command="{Binding AnotherCheckCommand}"
+                    Style="{StaticResource ScamPrimaryButton}"
+                    CornerRadius="8" FontSize="18" HeightRequest="50" TextColor="White" />
+            <Button Text="מסך ראשי" Command="{Binding HomeCommand}"
+                    Style="{StaticResource ScamSecondaryButton}" />
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>

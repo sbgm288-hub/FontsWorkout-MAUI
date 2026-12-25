@@ -1,0 +1,152 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:toolkit="http://schemas.microsoft.com/dotnet/2022/maui/toolkit"
+             xmlns:views="clr-namespace:First_Muai_project.ViewModels"
+             x:Class="First_Muai_project.Views.SignUpPage"
+             x:DataType="views:SignUpViewModel"
+             Title="Sign Up">
+
+    <ContentPage.Resources>
+        <Style x:Key="InvalidEntryStyle" TargetType="Entry">
+            <Setter Property="TextColor" Value="Red" />
+        </Style>
+        <Style x:Key="ValidEntryStyle" TargetType="Entry">
+            <Setter Property="TextColor" Value="Wheat" />
+        </Style>
+    </ContentPage.Resources>
+
+    <ContentPage.Background>
+        <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+            <GradientStop Offset="0.0" Color="#004FF9" />
+            <GradientStop Offset="1.0" Color="#FFF94C" />
+        </LinearGradientBrush>
+    </ContentPage.Background>
+
+    <Grid RowDefinitions="*,4*,*" ColumnDefinitions="*,8*,*">
+
+        <!-- כותרת -->
+        <HorizontalStackLayout Grid.Column="1"
+                               HorizontalOptions="Center"
+                               VerticalOptions="Center">
+            <VerticalStackLayout Spacing="8">
+
+                <!-- ScamCheck brand -->
+                <Border Style="{StaticResource ScamBrandPanel}">
+                    <HorizontalStackLayout Spacing="10">
+                        <Label Text="&#xE32A;" Style="{StaticResource ScamBrandIcon}"
+                               AutomationProperties.IsInAccessibleTree="False" />
+                        <VerticalStackLayout VerticalOptions="Center">
+                            <Label Text="ScamCheck" Style="{StaticResource ScamBrandName}" />
+                            <Label Text="Scam detection and protection" Style="{StaticResource ScamBrandTagline}" />
+                        </VerticalStackLayout>
+                    </HorizontalStackLayout>
+                </Border>
+
+                <Label TextColor="White" Text="Create Account" FontSize="24"
+                       HorizontalTextAlignment="Center"
+                       SemanticProperties.HeadingLevel="Level1">
+                    <Label.Shadow>
+                        <Shadow Brush="{StaticResource ScamNavyDeep}" Offset="0,1" Radius="6" Opacity="0.9" />
+                    </Label.Shadow>
+                </Label>
+            </VerticalStackLayout>
+        </HorizontalStackLayout>
+
+        <!-- Scrolls on small screens; also uses the empty bottom row -->
+        <ScrollView Grid.Row="1" Grid.RowSpan="2" Grid.Column="1">
+            <VerticalStackLayout Padding="0,8" MaximumWidthRequest="520">
+
+                <!-- שדה שם פרטי -->
+                <Border Style="{StaticResource ScamField}"
+                        Margin="0,0,0,10" Padding="10" Stroke="#ccc"
+                        StrokeShape="RoundRectangle 8" StrokeThickness="1">
+                    <Entry FontSize="18" Placeholder="First Name" TextColor="Wheat"
+                           PlaceholderColor="{StaticResource ScamTextMuted}"
+                           Text="{Binding FirstName}" />
+                </Border>
+
+                <!-- שדה שם משפחה -->
+                <Border Style="{StaticResource ScamField}"
+                        Margin="0,0,0,10" Padding="10" Stroke="#ccc"
+                        StrokeShape="RoundRectangle 8" StrokeThickness="1">
+                    <Entry FontSize="18" Placeholder="Last Name" TextColor="Wheat"
+                           PlaceholderColor="{StaticResource ScamTextMuted}"
+                           Text="{Binding LastName}" />
+                </Border>
+
+                <!-- שדה דואל -->
+                <Border Style="{StaticResource ScamField}"
+                        Margin="0,0,0,10" Padding="10" Stroke="#ccc"
+                        StrokeShape="RoundRectangle 8" StrokeThickness="1">
+                    <!-- No local TextColor here: the validation styles set it -->
+                    <Entry Keyboard="Email" FontSize="18" Placeholder="Email"
+                           PlaceholderColor="{StaticResource ScamTextMuted}"
+                           Text="{Binding UserEmail}">
+                        <Entry.Behaviors>
+                            <toolkit:EmailValidationBehavior
+                                IsValid="{Binding IsEmailValid, Mode=OneWayToSource}"
+                                InvalidStyle="{StaticResource InvalidEntryStyle}"
+                                ValidStyle="{StaticResource ValidEntryStyle}"
+                                Flags="ValidateOnValueChanged" />
+                        </Entry.Behaviors>
+                    </Entry>
+                </Border>
+
+                <!-- שדה סיסמה -->
+                <Border Style="{StaticResource ScamField}"
+                        Margin="0,0,0,10" Stroke="#ccc"
+                        StrokeShape="RoundRectangle 8" StrokeThickness="1">
+                    <Grid Padding="10" ColumnDefinitions="*,Auto" VerticalOptions="Center">
+                        <Entry IsPassword="{Binding EntryAsPassword}"
+                               BackgroundColor="Transparent" FontSize="18"
+                               Placeholder="Password" TextColor="Wheat"
+                               PlaceholderColor="{StaticResource ScamTextMuted}"
+                               VerticalOptions="Center" Text="{Binding UserPassword}" />
+                        <Button Grid.Column="1" Margin="5,0,0,0" Padding="0"
+                                BackgroundColor="Transparent" FontSize="24"
+                                HorizontalOptions="End" TextColor="White"
+                                VerticalOptions="Center" FontFamily="MaterialSymbolsFont"
+                                Text="{Binding PasswordIconCode}"
+                                Command="{Binding ShowPasswordCommand}"
+                                SemanticProperties.Description="Show or hide password" />
+                    </Grid>
+                </Border>
+
+                <!-- שדה מספר נייד -->
+                <Border Style="{StaticResource ScamField}"
+                        Margin="0,0,0,10" Padding="10" Stroke="#ccc"
+                        StrokeShape="RoundRectangle 8" StrokeThickness="1">
+                    <Entry Keyboard="Telephone" FontSize="18" Placeholder="Mobile"
+                           PlaceholderColor="{StaticResource ScamTextMuted}"
+                           TextColor="Wheat" Text="{Binding Mobile}" />
+                </Border>
+
+                <!-- כפתור הרשמה -->
+                <Button Style="{StaticResource ScamPrimaryButton}" Margin="0,6,0,12"
+                        CornerRadius="8" FontSize="20" HeightRequest="70"
+                        Text="Sign Up" TextColor="White"
+                        Command="{Binding SignUpCommand}" />
+
+                <!-- הודעת שגיאה או התחברות -->
+                <Label Text="{Binding SignUpMessage}"
+                       IsVisible="{Binding SignUpMessageVisible}"
+                       TextColor="{Binding SignUpMessageColor}" FontSize="16" HorizontalTextAlignment="Center"
+                       BackgroundColor="{StaticResource ScamSurface}"
+                       Margin="0,0,0,12" Padding="12,8" />
+
+                <!-- Already have an account? -->
+                <HorizontalStackLayout HorizontalOptions="Center" VerticalOptions="Center"
+                                       BackgroundColor="{StaticResource ScamNavyDeep}">
+                    <Label Margin="14,0,0,0" VerticalTextAlignment="Center"
+                           TextColor="White" Text="Already have an account?" FontSize="16" />
+                    <Button BackgroundColor="Transparent" FontSize="16"
+                            TextColor="{StaticResource ScamCyan}" Text="SignIn"
+                            Command="{Binding GoToSignInCommand}" />
+                </HorizontalStackLayout>
+
+            </VerticalStackLayout>
+        </ScrollView>
+    </Grid>
+
+</ContentPage>

@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:viewmodels="clr-namespace:First_Muai_project.ViewModels"
+             x:Class="First_Muai_project.Views.NewCheckPage"
+             x:DataType="viewmodels:NewCheckViewModel"
+             Title="בדיקה חדשה"
+             FlowDirection="RightToLeft">
+
+    <ScrollView>
+        <Grid Padding="24" MaximumWidthRequest="560">
+
+            <!-- מצב 1: הזנת הודעה -->
+            <VerticalStackLayout Spacing="14" IsVisible="{Binding IsInputVisible}">
+                <Label Text="הדביקו כאן SMS, דוא״ל או הודעה מרשת חברתית" FontSize="16" />
+
+                <Border Style="{StaticResource ScamCard}" Padding="8">
+                    <Editor Text="{Binding MessageText, Mode=TwoWay}"
+                            Placeholder="הדביקו את ההודעה…"
+                            FontSize="16" HeightRequest="220"
+                            SemanticProperties.Description="הודעה לבדיקה" />
+                </Border>
+
+                <Label Text="{Binding ErrorText}" IsVisible="{Binding HasError}"
+                       TextColor="{AppThemeBinding Light=#B42318, Dark=#FF9B91}"
+                       FontSize="16" FontAttributes="Bold" />
+
+                <Button Text="ניתוח" Command="{Binding AnalyzeCommand}"
+                        Style="{StaticResource ScamPrimaryButton}"
+                        CornerRadius="8" FontSize="18" HeightRequest="50" TextColor="White" />
+            </VerticalStackLayout>
+
+            <!-- מצב 2: ניתוח בתהליך -->
+            <VerticalStackLayout Spacing="24" Padding="0,80,0,0" IsVisible="{Binding IsBusy}">
+                <ActivityIndicator IsRunning="{Binding IsBusy}" HeightRequest="60"
+                                   Color="{AppThemeBinding Light={StaticResource ScamNavy}, Dark={StaticResource ScamCyan}}" />
+                <Label Text="מנתח את ההודעה…" Style="{StaticResource ScamHeading}"
+                       HorizontalTextAlignment="Center" />
+                <Button Text="ביטול" Command="{Binding CancelCommand}"
+                        Style="{StaticResource ScamSecondaryButton}" />
+            </VerticalStackLayout>
+
+            <!-- מצב 3: הניתוח נכשל -->
+            <VerticalStackLayout Spacing="16" Padding="0,60,0,0" IsVisible="{Binding IsFailed}">
+                <Label Text="&#xE002;" FontFamily="MaterialIcons" FontSize="60"
+                       TextColor="{AppThemeBinding Light=#B42318, Dark=#FF9B91}"
+                       HorizontalTextAlignment="Center"
+                       AutomationProperties.IsInAccessibleTree="False" />
+                <Label Text="הניתוח נכשל" Style="{StaticResource ScamHeading}"
+                       HorizontalTextAlignment="Center" />
+                <Label Text="לא הצלחנו לנתח את ההודעה" FontSize="16" HorizontalTextAlignment="Center" />
+                <Button Text="נסה שוב" Command="{Binding AnalyzeCommand}"
+                        Style="{StaticResource ScamPrimaryButton}"
+                        CornerRadius="8" FontSize="18" HeightRequest="50" TextColor="White" />
+                <Button Text="עריכת ההודעה" Command="{Binding EditCommand}"
+                        Style="{StaticResource ScamSecondaryButton}" />
+            </VerticalStackLayout>
+        </Grid>
+    </ScrollView>
+
+</ContentPage>

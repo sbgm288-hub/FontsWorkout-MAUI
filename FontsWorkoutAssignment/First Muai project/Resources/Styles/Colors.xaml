@@ -27,6 +27,18 @@
     <Color x:Key="Gray900">#212121</Color>
     <Color x:Key="Gray950">#141414</Color>
 
+    <!-- ScamCheck visual identity -->
+    <Color x:Key="ScamNavy">#0B1F3A</Color>
+    <Color x:Key="ScamNavyDeep">#040B18</Color>
+    <Color x:Key="ScamNavyHover">#14345C</Color>
+    <Color x:Key="ScamNavyPressed">#061226</Color>
+    <Color x:Key="ScamCyan">#22D3EE</Color>
+    <Color x:Key="ScamText">#FFFFFF</Color>
+    <Color x:Key="ScamTextMuted">#B6C6DE</Color>
+    <Color x:Key="ScamSurface">#F4F8FF</Color>
+    <Color x:Key="ScamDisabled">#5F6E86</Color>
+    <Color x:Key="ScamDisabledBorder">#8493AA</Color>
+
     <SolidColorBrush x:Key="PrimaryBrush" Color="{StaticResource Primary}"/>
     <SolidColorBrush x:Key="SecondaryBrush" Color="{StaticResource Secondary}"/>
     <SolidColorBrush x:Key="TertiaryBrush" Color="{StaticResource Tertiary}"/>
